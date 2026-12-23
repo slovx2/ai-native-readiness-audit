@@ -40,32 +40,42 @@
 
 ---
 
-## 安装与使用
+## 快速使用
 
-### 1. 安装 Skill
+### 方式一：一句话直接交给 AI（推荐）
 
-将本仓库克隆到你所用 Agent 的 Skill 目录之一：
+在目标项目根目录打开你的 AI 编程工具（Codex CLI、Claude Code、Cursor、Antigravity 等），直接发送：
+
+```text
+https://github.com/slovx2/ai-native-readiness-audit
+下载以上 skill，并用该 skill 评估当前项目
+```
+
+AI 会自动拉取本 Skill 并按流程完成只读体检、1–2 轮简短访谈和脱敏报告输出。
+
+### 方式二：手动安装到本地 Skill 目录（可选）
+
+如果希望在多个项目中长期复用，可手动克隆到对应工具的 Skill 目录：
 
 ```bash
-# 方式 A：安装到全局 Codex / Agent Skill 目录
+# Codex / 通用全局目录
 git clone https://github.com/slovx2/ai-native-readiness-audit.git ~/.codex/skills/ai-native-readiness-audit
 
-# 方式 B：安装到任意工作区的 .agents/skills/（兼容 Antigravity / Codex / 多工具）
+# 当前工作区 .agents/skills/（兼容 Antigravity / Codex / 多工具）
 git clone https://github.com/slovx2/ai-native-readiness-audit.git .agents/skills/ai-native-readiness-audit
 
-# 方式 C：安装到 Claude Code 全局 Skill 目录
+# Claude Code 全局目录
 git clone https://github.com/slovx2/ai-native-readiness-audit.git ~/.claude/skills/ai-native-readiness-audit
 ```
 
-### 2. 在目标项目中触发
-
-在目标项目根目录（或单独的干净工作目录）启动 Agent，直接说：
+安装后在目标项目中直接发送：
 
 ```text
-请使用 ai-native-readiness-audit skill，帮我评估当前项目（或 /path/to/your-repo）的 AI 原生工程度。
+请使用 ai-native-readiness-audit skill 评估当前项目的 AI 原生工程度。
 ```
 
-执行流程：
+### 执行过程与产物
+
 1. **静默只读扫描**：自动运行 `scripts/scan_repo.py` 与关键元文件抽查，不改代码、不读密钥。
 2. **1–2 轮精准访谈**：用 4–5 道带上下文的选择题核实本地启动、仓外 CI/运维平台及 AI 可接入性（回复如 `1C, 2B, 3C, 4B, 5B+C` 即可）。
 3. **生成脱敏双产物并自动自检**：默认输出到 `/tmp/ai-native-readiness-report/`（不污染目标 Git 仓库）：
